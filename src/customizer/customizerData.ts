@@ -56,7 +56,7 @@ export const STUDIO_PRODUCTS: Record<StudioProductId, StudioProductSpec> = {
     name: 'Shanga bracelet',
     rows: [7, 9, 11, 13],
     styles: { Standard: 15.5 },
-    catalogImage: '/assets/products/shanga.webp',
+    catalogImage: '/assets/products/shanga-catalogue-one.webp',
     catalogProductId: { Standard: 'shanga' },
   },
   leather: {
@@ -70,7 +70,7 @@ export const STUDIO_PRODUCTS: Record<StudioProductId, StudioProductSpec> = {
       Shield: 80,
       'Shield-mini': 60,
     },
-    catalogImage: '/assets/products/loop.webp',
+    catalogImage: '/assets/products/loop-catalogue-one.webp',
     catalogProductId: {
       Loop: 'loop',
       'Loop-mini': 'loop-mini',
@@ -84,7 +84,7 @@ export const STUDIO_PRODUCTS: Record<StudioProductId, StudioProductSpec> = {
     name: 'Beaded watch strap',
     rows: [5, 7],
     styles: { Beaded: 100 },
-    catalogImage: '/assets/products/watchstraps-beaded.webp',
+    catalogImage: '/assets/products/watchstraps-beaded-catalogue-one.webp',
     catalogProductId: { Beaded: 'watchstraps-beaded' },
   },
 };

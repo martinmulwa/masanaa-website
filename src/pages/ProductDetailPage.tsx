@@ -62,13 +62,13 @@ export function ProductDetailPage({
     setActivePhotoIdx(0);
   }, [product]);
 
-  // Preload adjacent gallery images in background for instant angle switching
+  // Preload the next gallery angle on demand for instant switching
   useEffect(() => {
-    product.gallery.slice(0, 4).forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
-  }, [product]);
+    const nextSrc = product.gallery[(activePhotoIdx + 1) % product.gallery.length];
+    if (!nextSrc) return;
+    const img = new Image();
+    img.src = nextSrc.endsWith('.jpg') ? nextSrc.replace(/\.jpg$/, '.webp') : nextSrc;
+  }, [product, activePhotoIdx]);
 
   const activeImage = product.gallery[activePhotoIdx] || product.highResImage || product.image;
   const totalPhotos = product.gallery.length;
@@ -184,13 +184,18 @@ export function ProductDetailPage({
                       : 'border-transparent opacity-65 hover:opacity-100'
                   }`}
                 >
-                  <img
-                    src={src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
+                  <picture>
+                    {src.endsWith('.jpg') && (
+                      <source srcSet={src.replace(/\.jpg$/, '.webp')} type="image/webp" />
+                    )}
+                    <img
+                      src={src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  </picture>
                 </button>
               ))}
             </div>

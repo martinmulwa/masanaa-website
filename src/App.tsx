@@ -3,18 +3,26 @@
  * Author: MULWA
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, ShoppingBag } from 'lucide-react';
 import { BagDrawer } from './components/BagDrawer';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { PRODUCTS, Product } from './data/masanaaData';
-import { CustomizerInitialSelection, CustomizerPage } from './pages/CustomizerPage';
-import { AppPage, HomePage } from './pages/HomePage';
-import { HowItWorksPage } from './pages/HowItWorksPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { ShopPage } from './pages/ShopPage';
+import type { CustomizerInitialSelection } from './pages/CustomizerPage';
+import { AppPage, HomePage, getPagePath } from './pages/HomePage';
 import { CartItem } from './types/cart';
+
+const ShopPage = lazy(() => import('./pages/ShopPage').then((m) => ({ default: m.ShopPage })));
+const CustomizerPage = lazy(() =>
+  import('./pages/CustomizerPage').then((m) => ({ default: m.CustomizerPage }))
+);
+const HowItWorksPage = lazy(() =>
+  import('./pages/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage }))
+);
+const ProductDetailPage = lazy(() =>
+  import('./pages/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage }))
+);
 
 const BAG_STORAGE_KEY = 'masanaa_bag_v1';
 const THEME_STORAGE_KEY = 'masanaa_theme_v1';
@@ -105,6 +113,26 @@ export default function App() {
   }, [bagItems]);
 
   useEffect(() => {
+    if (selectedProduct) {
+      document.title = `${selectedProduct.name} — MaSanaa Wristwear`;
+      return;
+    }
+    switch (activePage) {
+      case 'shop':
+        document.title = 'Shop — MaSanaa Wristwear';
+        break;
+      case 'customizer':
+        document.title = '3D Custom Studio — MaSanaa Wristwear';
+        break;
+      case 'how-it-works':
+        document.title = 'How Ordering Works — MaSanaa Wristwear';
+        break;
+      default:
+        document.title = 'MaSanaa — Beads & Leather, Made to Order in Nairobi';
+    }
+  }, [activePage, selectedProduct]);
+
+  useEffect(() => {
     const onPopState = () => {
       const route = readInitialRoute();
       setActivePage(route.page);
@@ -123,16 +151,10 @@ export default function App() {
     setActivePage(page);
 
     try {
-      const url = new URL(window.location.href);
-      url.pathname = '/';
-      url.searchParams.delete('piece');
-      url.searchParams.delete('design');
-      if (page === 'home') {
-        url.search = '';
-      } else {
-        url.searchParams.set('page', page);
+      const targetPath = getPagePath(page);
+      if (window.location.pathname !== targetPath || window.location.search) {
+        window.history.pushState({}, '', targetPath);
       }
-      window.history.pushState({}, '', url.toString());
     } catch {
       // Ignore history restrictions in sandboxed environments
     }
@@ -145,11 +167,10 @@ export default function App() {
     setActivePage('shop');
 
     try {
-      const url = new URL(window.location.href);
-      url.pathname = '/';
-      url.searchParams.set('page', 'product');
-      url.searchParams.set('piece', product.slug);
-      window.history.pushState({}, '', url.toString());
+      const targetPath = `/products/${product.slug}`;
+      if (window.location.pathname !== targetPath || window.location.search) {
+        window.history.pushState({}, '', targetPath);
+      }
     } catch {
       // Ignore history restrictions in sandboxed environments
     }
@@ -268,66 +289,74 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {selectedProduct ? (
-          <ProductDetailPage
-            product={selectedProduct}
-            currency={currency}
-            onChangeCurrency={setCurrency}
-            onBackToShop={() => navigateToPage('shop')}
-            onSelectProduct={openSingleProduct}
-            onCustomizeProduct={(product) => {
-              const id = product.id.toLowerCase();
-              if (id === 'watchstraps-beaded') {
-                setCustomizerSelection({ productId: 'watch', style: 'Beaded' });
-              } else if (id === 'loop') {
-                setCustomizerSelection({ productId: 'leather', style: 'Loop' });
-              } else if (id === 'loop-mini') {
-                setCustomizerSelection({ productId: 'leather', style: 'Loop-mini' });
-              } else if (id === 'shield') {
-                setCustomizerSelection({ productId: 'leather', style: 'Shield' });
-              } else if (id === 'shield-mini') {
-                setCustomizerSelection({ productId: 'leather', style: 'Shield-mini' });
-              } else {
-                setCustomizerSelection({ productId: 'shanga', style: 'Standard' });
-              }
-              navigateToPage('customizer');
-            }}
-            onAddToBag={handleProductAdd}
-          />
-        ) : (
-          <>
-            {activePage === 'home' && (
-              <HomePage
-                currency={currency}
-                onNavigate={navigateToPage}
-                onSelectProduct={openSingleProduct}
-              />
-            )}
+        <Suspense
+          fallback={
+            <div className="mx-auto flex min-h-[50vh] max-w-[1440px] items-center justify-center px-6 py-16 text-sm text-[var(--ink-secondary)]">
+              Loading...
+            </div>
+          }
+        >
+          {selectedProduct ? (
+            <ProductDetailPage
+              product={selectedProduct}
+              currency={currency}
+              onChangeCurrency={setCurrency}
+              onBackToShop={() => navigateToPage('shop')}
+              onSelectProduct={openSingleProduct}
+              onCustomizeProduct={(product) => {
+                const id = product.id.toLowerCase();
+                if (id === 'watchstraps-beaded') {
+                  setCustomizerSelection({ productId: 'watch', style: 'Beaded' });
+                } else if (id === 'loop') {
+                  setCustomizerSelection({ productId: 'leather', style: 'Loop' });
+                } else if (id === 'loop-mini') {
+                  setCustomizerSelection({ productId: 'leather', style: 'Loop-mini' });
+                } else if (id === 'shield') {
+                  setCustomizerSelection({ productId: 'leather', style: 'Shield' });
+                } else if (id === 'shield-mini') {
+                  setCustomizerSelection({ productId: 'leather', style: 'Shield-mini' });
+                } else {
+                  setCustomizerSelection({ productId: 'shanga', style: 'Standard' });
+                }
+                navigateToPage('customizer');
+              }}
+              onAddToBag={handleProductAdd}
+            />
+          ) : (
+            <>
+              {activePage === 'home' && (
+                <HomePage
+                  currency={currency}
+                  onNavigate={navigateToPage}
+                  onSelectProduct={openSingleProduct}
+                />
+              )}
 
-            {activePage === 'shop' && (
-              <ShopPage
-                currency={currency}
-                onChangeCurrency={setCurrency}
-                onQuickAdd={handleQuickAdd}
-                onSelectProduct={openSingleProduct}
-              />
-            )}
+              {activePage === 'shop' && (
+                <ShopPage
+                  currency={currency}
+                  onChangeCurrency={setCurrency}
+                  onQuickAdd={handleQuickAdd}
+                  onSelectProduct={openSingleProduct}
+                />
+              )}
 
-            {activePage === 'customizer' && (
-              <CustomizerPage
-                currency={currency}
-                onChangeCurrency={setCurrency}
-                initialSelection={customizerSelection}
-                onAddCustomToBag={addItemToBag}
-                onNavigate={navigateToPage}
-              />
-            )}
+              {activePage === 'customizer' && (
+                <CustomizerPage
+                  currency={currency}
+                  onChangeCurrency={setCurrency}
+                  initialSelection={customizerSelection}
+                  onAddCustomToBag={addItemToBag}
+                  onNavigate={navigateToPage}
+                />
+              )}
 
-            {activePage === 'how-it-works' && (
-              <HowItWorksPage onNavigate={navigateToPage} />
-            )}
-          </>
-        )}
+              {activePage === 'how-it-works' && (
+                <HowItWorksPage onNavigate={navigateToPage} />
+              )}
+            </>
+          )}
+        </Suspense>
       </main>
 
       <Footer onNavigate={navigateToPage} />

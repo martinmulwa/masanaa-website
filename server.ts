@@ -18,6 +18,10 @@ async function startServer() {
     res.json({ ok: true });
   });
 
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Not found' });
+  });
+
   const publicAssetsDir = path.resolve(ROOT_DIR, 'public/assets');
   if (fs.existsSync(publicAssetsDir)) {
     app.use(

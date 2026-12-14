@@ -3,9 +3,9 @@
  * Author: MULWA
  */
 
-import { useState } from 'react';
+import { MouseEvent, useState } from 'react';
 import { Menu, Moon, ShoppingBag, Sun, X } from 'lucide-react';
-import { AppPage } from '../pages/HomePage';
+import { AppPage, getPagePath } from '../pages/HomePage';
 
 interface NavbarProps {
   activePage: AppPage;
@@ -33,7 +33,12 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleLinkClick = (page: AppPage) => {
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, page: AppPage) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      setMobileOpen(false);
+      return;
+    }
+    e.preventDefault();
     setMobileOpen(false);
     onNavigate(page);
   };
@@ -42,9 +47,9 @@ export function Navbar({
     <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--surface-canvas)]/92 backdrop-blur-md">
       <div className="mx-auto flex h-14 sm:h-16 max-w-[1440px] items-center justify-between gap-3 sm:gap-6 lg:gap-8 px-4 sm:px-6 lg:px-10">
         {/* Zone 1: Scaled minimalist MaSanaa wordmark */}
-        <button
-          type="button"
-          onClick={() => handleLinkClick('home')}
+        <a
+          href={getPagePath('home')}
+          onClick={(e) => handleLinkClick(e, 'home')}
           aria-label="MaSanaa home"
           className="inline-flex items-center whitespace-nowrap shrink-0 cursor-pointer py-1 opacity-95 hover:opacity-75 transition-opacity"
         >
@@ -58,17 +63,17 @@ export function Navbar({
             alt="MaSanaa"
             className="hidden h-4 sm:h-[19px] w-auto dark:block"
           />
-        </button>
+        </a>
 
         {/* Zone 2: Minimal single-line navigation */}
         <nav className="hidden md:flex items-center gap-6 lg:gap-8" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activePage === item.page;
             return (
-              <button
+              <a
                 key={item.page}
-                type="button"
-                onClick={() => handleLinkClick(item.page)}
+                href={getPagePath(item.page)}
+                onClick={(e) => handleLinkClick(e, item.page)}
                 aria-current={isActive ? 'page' : undefined}
                 className={`text-sm tracking-tight transition-colors whitespace-nowrap shrink-0 cursor-pointer py-1 ${
                   isActive
@@ -77,7 +82,7 @@ export function Navbar({
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -133,10 +138,10 @@ export function Navbar({
             {NAV_ITEMS.map((item) => {
               const isActive = activePage === item.page;
               return (
-                <button
+                <a
                   key={item.page}
-                  type="button"
-                  onClick={() => handleLinkClick(item.page)}
+                  href={getPagePath(item.page)}
+                  onClick={(e) => handleLinkClick(e, item.page)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex min-h-[44px] items-center rounded-lg px-3 text-left text-base transition-colors cursor-pointer ${
                     isActive
@@ -145,7 +150,7 @@ export function Navbar({
                   }`}
                 >
                   {item.label}
-                </button>
+                </a>
               );
             })}
           </div>

@@ -4,12 +4,28 @@
 
 Built with React, TypeScript, Tailwind CSS v4, Three.js, and an Express production server, this web application pairs an editorial storefront with an interactive 3D & 2D beadwork design studio for commissioning bespoke pieces.
 
+**Live Demo:** [https://masanaa.vercel.app/](https://masanaa.vercel.app/)
+
+![MaSanaa Wristwear — Homepage Hero & Navigation](./docs/homepage-preview.png)
+
+---
+
+## Routes & Navigation
+
+| Route | View | Description |
+| --- | --- | --- |
+| `/` | Home | Studio film hero, curated signature pieces, and Kenyan colour traditions palette |
+| `/shop` | Shop | Filterable, searchable, and sortable collection catalogue with USD / KES toggle |
+| `/products/:slug` | Product Detail | Multi-angle photo gallery, wrist/lug sizing selector, leather tones, and bag actions |
+| `/customizer` | 3D Custom Studio | Interactive 2D bead loom painter + live Three.js 3D wrist preview & order export |
+| `/how-it-works` | How It Works | Three-step Nairobi ordering timeline, materials provenance, and FAQ accordion |
+
 ---
 
 ## Key Features
 
 ### Editorial Storefront & Product Catalogue
-- **Signature Lookbook & Heritage Showcase**: Full-bleed studio film hero, signature Kenyan silhouettes (*Shanga*, *BoxBox*, *Loop*, *Loop-mini*, *Shield*, *Shield-mini*, *Beaded Watchstrap*, and *Plain Watchstrap*), and an interactive colour-meaning reference palette.
+- **Signature Lookbook & Heritage Showcase**: Studio film hero, signature Kenyan silhouettes (*Shanga*, *BoxBox*, *Loop*, *Loop-mini*, *Shield*, *Shield-mini*, *Beaded Watchstrap*, and *Plain Watchstrap*), and a scannable Kenyan colour traditions palette.
 - **Filterable & Searchable Shop**: Filter by category (*Bracelets*, *Watchstraps*, *Statement*), search pieces in real time, sort by featured order or price, and toggle live display pricing between **USD ($)** and **KES**.
 - **Single Product View & Multi-Angle Gallery**: High-resolution local product photography with angle navigation, wrist/lug sizing selectors, Kenyan leather tone swatches, and optional custom colour notes.
 
@@ -24,6 +40,10 @@ Built with React, TypeScript, Tailwind CSS v4, Three.js, and an Express producti
 - **Guided 3-Step Custom Order Flow**: Export your 2D pattern PNG (plus optional 3D snapshot), pick finished loop or DIY kit options for Shanga, and launch a pre-formatted WhatsApp studio order message (`+254 113 427101`).
 - **Responsive Light & Dark Themes**: Persisted light/dark mode preference with high-contrast stone, espresso, crimson, emerald, and ochre colour tokens.
 
+### Performance & Asset Optimization
+- **Route-Level Code Splitting**: Secondary views—including the Three.js 3D Custom Studio—load lazily on demand so landing pages stay lightweight.
+- **Compressed Media Delivery**: All product photography ships as stripped WebP + progressive JPEG pairs, hover/gallery images load on demand, hero and studio videos use fast-start H.264 encoding, and below-the-fold studio video initializes via `IntersectionObserver`.
+
 ---
 
 ## Tech Stack
@@ -33,7 +53,7 @@ Built with React, TypeScript, Tailwind CSS v4, Three.js, and an Express producti
 | **Frontend** | React 19, TypeScript, Vite |
 | **Styling** | Tailwind CSS v4, custom CSS design tokens, `Bricolage Grotesque`, `DM Sans`, `JetBrains Mono` |
 | **3D Graphics** | Three.js (`WebGLRenderer`, `InstancedMesh`, `OrbitControls`, `RoomEnvironment`, `GLTFLoader`) |
-| **Icons & Media** | Lucide React, local optimized WebP/JPG product photography, MP4 studio video, SVG brand marks |
+| **Icons & Media** | Lucide React, local optimized WebP/JPG product photography, fast-start MP4 video, SVG brand marks |
 | **Backend** | Express 4, Node.js (`tsx` in development, bundled SPA + Node server in production) |
 
 ---
@@ -42,11 +62,13 @@ Built with React, TypeScript, Tailwind CSS v4, Three.js, and an Express producti
 
 ```text
 .
+├── docs/
+│   └── homepage-preview.png  # Storefront homepage showcase screenshot
 ├── public/
 │   └── assets/
 │       ├── brand/            # Wordmark SVGs, favicon, OpenGraph preview, payment badges
-│       ├── media/            # Hero and studio video clips + poster frames
-│       └── products/         # Local product & gallery photography
+│       ├── media/            # Fast-start MP4 studio clips & WebP/JPG poster frames
+│       └── products/         # Compressed WebP/JPG product & gallery photography
 ├── src/
 │   ├── components/
 │   │   ├── BagDrawer.tsx             # Slide-over shopping bag & WhatsApp checkout summary
@@ -55,7 +77,7 @@ Built with React, TypeScript, Tailwind CSS v4, Three.js, and an Express producti
 │   │   ├── HeroSection.tsx           # Full-bleed film hero & studio highlights
 │   │   ├── Navbar.tsx                # Sticky navigation, dark/light toggle & bag trigger
 │   │   ├── ProductCatalog.tsx        # Searchable, filterable & sortable shop grid
-│   │   ├── ProductVisual.tsx         # Hover-swap product media container with SVG fallback
+│   │   ├── ProductVisual.tsx         # WebP-first product media frame with on-hover loading
 │   │   └── SocialAndPaymentIcons.tsx # Social icons & payment method badges
 │   ├── customizer/
 │   │   ├── BeadGridCanvas.tsx        # Interactive 2D bead loom canvas with flood fill & mirror
@@ -67,18 +89,18 @@ Built with React, TypeScript, Tailwind CSS v4, Three.js, and an Express producti
 │   │   └── masanaaData.ts            # Product catalog, bead colour meanings, FAQs & WhatsApp helper
 │   ├── pages/
 │   │   ├── CustomizerPage.tsx        # 3D Beadwork Studio workspace & 3-step order modal
-│   │   ├── HomePage.tsx              # Lookbook homepage & Kenyan beadwork showcase
+│   │   ├── HomePage.tsx              # Lookbook homepage, routes helper & Kenyan beadwork showcase
 │   │   ├── HowItWorksPage.tsx        # Process guide, material provenance & FAQ view
 │   │   ├── ProductDetailPage.tsx     # Single product configurator & multi-angle gallery
 │   │   └── ShopPage.tsx              # Storefront shop page wrapper
 │   ├── types/
 │   │   └── cart.ts                   # Shopping bag TypeScript interfaces
-│   ├── App.tsx                       # Client routing, theme & localStorage bag orchestration
+│   ├── App.tsx                       # Path routing, lazy chunks, theme & bag orchestration
 │   ├── index.css                     # Tailwind CSS v4 setup, theme variables & bead ribbon CSS
 │   └── main.tsx                      # React root mount
 ├── index.html                        # HTML shell, favicon, metadata & font preloads
 ├── server.ts                         # Express server (Vite middleware in dev, dist/ in prod)
-├── vite.config.ts                    # Vite bundler configuration
+├── vite.config.ts                    # Vite bundler configuration & vendor chunk splitting
 ├── tsconfig.json                     # TypeScript compiler configuration
 └── package.json                      # Scripts & dependencies
 ```
@@ -88,7 +110,7 @@ Built with React, TypeScript, Tailwind CSS v4, Three.js, and an Express producti
 ## Getting Started
 
 ### Prerequisites
-- **Node.js** `20.11+` (recommended for `import.meta.dirname` support)
+- **Node.js** `22+` (native TypeScript execution and `import.meta.dirname` support)
 - **npm** `10+`
 
 ### 1. Install Dependencies
@@ -123,7 +145,7 @@ npm run build
 ### 5. Start Production Server
 Serve the compiled `dist/` bundle via Express:
 ```bash
-npm start
+NODE_ENV=production npm start
 ```
 
 ---

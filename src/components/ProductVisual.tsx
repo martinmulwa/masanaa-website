@@ -70,6 +70,11 @@ function CraftSvg({ variant }: { variant: Product['svgVariant'] }) {
   );
 }
 
+function toWebpUrl(src?: string): string | undefined {
+  if (!src) return undefined;
+  return src.endsWith('.jpg') ? src.replace(/\.jpg$/, '.webp') : undefined;
+}
+
 export function ProductVisual({
   variant,
   image,
@@ -79,30 +84,48 @@ export function ProductVisual({
   priority = false,
 }: ProductVisualProps) {
   const [imgError, setImgError] = useState(false);
+  const [loadHover, setLoadHover] = useState(false);
 
   if (image && !imgError) {
+    const webpImage = toWebpUrl(image);
+    const webpHover = toWebpUrl(hoverImage);
+
     return (
-      <div className={`relative overflow-hidden bg-[var(--surface-card)] ${className}`}>
-        <img
-          src={image}
-          alt={alt}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchPriority={priority ? 'high' : 'auto'}
-          referrerPolicy="no-referrer"
-          onError={() => setImgError(true)}
-          className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-        />
-        {hoverImage && (
+      <div
+        onMouseEnter={() => {
+          if (hoverImage) setLoadHover(true);
+        }}
+        onFocus={() => {
+          if (hoverImage) setLoadHover(true);
+        }}
+        className={`relative overflow-hidden bg-[var(--surface-card)] ${className}`}
+      >
+        <picture>
+          {webpImage && <source srcSet={webpImage} type="image/webp" />}
           <img
-            src={hoverImage}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
+            src={image}
+            alt={alt}
+            loading={priority ? 'eager' : 'lazy'}
             decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
             referrerPolicy="no-referrer"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100"
+            onError={() => setImgError(true)}
+            className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
           />
+        </picture>
+        {hoverImage && loadHover && (
+          <picture className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100">
+            {webpHover && <source srcSet={webpHover} type="image/webp" />}
+            <img
+              src={hoverImage}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover"
+            />
+          </picture>
         )}
       </div>
     );

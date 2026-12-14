@@ -4,7 +4,7 @@
  */
 
 import { ArrowRight } from 'lucide-react';
-import { HERO_IMAGE, HERO_VIDEO } from '../data/masanaaData';
+import { HERO_VIDEO } from '../data/masanaaData';
 
 interface HeroSectionProps {
   onShopClick: () => void;
@@ -13,20 +13,20 @@ interface HeroSectionProps {
 
 const STUDIO_FACTS = [
   {
-    title: 'Crafted after ordering',
-    detail: 'Hand-strung on Kimathi Street in 3 to 7 working days',
+    title: 'Crafted to order',
+    detail: '3–7 days on Kimathi Street',
   },
   {
     title: 'Nairobi CBD pickup',
-    detail: 'Complimentary collection in central Nairobi',
+    detail: 'Free collection in central Nairobi',
   },
   {
     title: 'Kenya & worldwide',
-    detail: 'Tracked door-to-door courier settled before dispatch',
+    detail: 'Tracked door-to-door courier',
   },
   {
     title: 'M-Pesa & card ready',
-    detail: 'Pay via M-Pesa, Visa, or Mastercard once fit is set',
+    detail: 'M-Pesa, Visa, or Mastercard',
   },
 ];
 
@@ -40,7 +40,8 @@ export function HeroSection({ onShopClick, onHowItWorksClick }: HeroSectionProps
           muted
           loop
           playsInline
-          poster={HERO_IMAGE}
+          preload="metadata"
+          poster="/assets/media/hero-poster.webp"
           aria-label="MaSanaa artisan beaded bracelets and leather watchstraps crafted in Nairobi"
           className="absolute inset-0 h-full w-full object-cover"
         >
@@ -57,7 +58,7 @@ export function HeroSection({ onShopClick, onHowItWorksClick }: HeroSectionProps
               Kenyan beadwork &amp; leather, made to order in Nairobi.
             </h1>
             <p className="max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed text-[#EDE7DE]">
-              Hand-strung Shanga bracelets, full-grain cowhide cuffs, and quick-release watchstraps built on Kimathi Street to your exact fit.
+              Hand-strung Shanga bracelets, leather cuffs, and watchstraps made on Kimathi Street.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">

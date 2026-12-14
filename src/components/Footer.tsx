@@ -3,8 +3,9 @@
  * Author: MULWA
  */
 
+import { MouseEvent } from 'react';
 import { Mail, MapPin } from 'lucide-react';
-import { AppPage } from '../pages/HomePage';
+import { AppPage, getPagePath } from '../pages/HomePage';
 import {
   FacebookIcon,
   InstagramIcon,
@@ -48,34 +49,27 @@ export function Footer({ onNavigate }: FooterProps) {
               Kenyan glass beadwork, cowhide bands, and watchstraps crafted to order on Kimathi Street, Nairobi.
             </p>
             <div className="flex flex-wrap gap-5 pt-1 text-xs font-medium text-[#D6D3CC]">
-              <button
-                type="button"
-                onClick={() => onNavigate('home')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Home
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('shop')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Shop
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('customizer')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Custom Studio
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('how-it-works')}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                How It Works
-              </button>
+              {(
+                [
+                  { label: 'Home', page: 'home' },
+                  { label: 'Shop', page: 'shop' },
+                  { label: 'Custom Studio', page: 'customizer' },
+                  { label: 'How It Works', page: 'how-it-works' },
+                ] as const
+              ).map(({ label, page }) => (
+                <a
+                  key={page}
+                  href={getPagePath(page)}
+                  onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onNavigate(page);
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  {label}
+                </a>
+              ))}
             </div>
           </div>
 

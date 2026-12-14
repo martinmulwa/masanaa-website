@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaSanaa Wristwear | Nairobi Craft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F4F1EA;
+            --pigment-red: #E63946;
+            --pigment-orange: #F3722C;
+            --pigment-yellow: #F9C74F;
+            --pigment-teal: #43AA8B;
+            --pigment-blue: #277DA1;
+            --pigment-black: #1A1A1A;
+            --stencil-edge: 4px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Outfit', sans-serif;
+            color: var(--pigment-black);
+            overflow-x: hidden;
+        }
+
+        /* SVG Grain Filter Overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.15;
+            mix-blend-mode: multiply;
+        }
+
+        /* Stencil Layout Components */
+        .stencil-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        header {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding-top: 2rem;
+        }
+
+        .logo-container {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            mix-blend-mode: multiply;
+        }
+
+        .logo-text {
+            font-weight: 900;
+            font-size: 2.5rem;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            background: var(--pigment-red);
+            color: white;
+            padding: 0.5rem 1rem;
+            transform: rotate(-2deg);
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 900;
+            line-height: 0.85;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .hero-title span {
+            display: block;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hero-title .layer-1 { color: var(--pigment-orange); transform: translateX(-10px); }
+        .hero-title .layer-2 { 
+            color: var(--pigment-blue); 
+            mix-blend-mode: multiply; 
+            margin-top: -0.6em;
+            margin-left: 0.1em;
+        }
+
+        /* Customizer Tool Section */
+        .add-touch-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin: 8rem 0;
+        }
+
+        .customizer-card {
+            aspect-ratio: 1 / 1;
+            background: white;
+            border: 4px solid var(--pigment-black);
+            box-shadow: 16px 16px 0px var(--pigment-yellow);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .customizer-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 24px 24px 0px var(--pigment-orange);
+        }
+
+        .preview-circle {
+            width: 70%;
+            height: 70%;
+            border: 12px dashed var(--pigment-teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .design-btn {
+            background: var(--pigment-black);
+            color: white;
+            padding: 1.5rem 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: clip-path 0.3s ease;
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+        }
+
+        .design-btn:hover {
+            clip-path: polygon(0% 0%, 95% 0%, 100% 100%, 5% 100%);
+            background: var(--pigment-red);
+        }
+
+        /* Product Section */
+        .explore-heading {
+            font-size: 4rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 4rem;
+            border-bottom: 8px solid var(--pigment-black);
+            display: inline-block;
+        }
+
+        .philosophy-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 4rem;
+            line-height: 1.6;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .product-card {
+            background: white;
+            padding: 1.5rem;
+            border: 2px solid var(--pigment-black);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:nth-child(even) {
+            transform: rotate(1deg);
+        }
+
+        .product-card:nth-child(odd) {
+            transform: rotate(-1.5deg);
+        }
+
+        .product-card:hover {
+            transform: rotate(0deg) translateY(-10px);
+            z-index: 10;
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: #eee;
+            margin-bottom: 1.5rem;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(1) contrast(1.2);
+            mix-blend-mode: multiply;
+        }
+
+        .product-card:hover .product-img {
+            filter: grayscale(0);
+        }
+
+        .product-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .product-name {
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1.4rem;
+        }
+
+        .product-price {
+            font-family: 'Space Mono', monospace;
+            background: var(--pigment-yellow);
+            padding: 0.2rem 0.5rem;
+            font-weight: 700;
+        }
+
+        /* Order Button */
+        .whatsapp-cta {
+            display: flex;
+            justify-content: center;
+            margin: 4rem 0 8rem;
+        }
+
+        .order-btn {
+            background: #25D366;
+            color: white;
+            padding: 2rem 4rem;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            box-shadow: 12px 12px 0px var(--pigment-black);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .order-btn:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px var(--pigment-black);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--pigment-black);
+            color: white;
+            padding: 6rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-item {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .footer-item h4 {
+            font-family: 'Outfit';
+            text-transform: uppercase;
+            font-weight: 900;
+            color: var(--pigment-orange);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-item p, .footer-item a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            filter: invert(1);
+        }
+
+        .copyright {
+            margin-top: 6rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-reveal].active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .add-touch-section {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 4rem;
+            }
+            .stencil-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Kinetic Texture Layer -->
+    <svg class="grain-overlay">
+        <filter id="grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#grain)" />
+    </svg>
+
+    <div class="stencil-container">
+        <!-- Logo -->
+        <div class="logo-container">
+            <div class="logo-text">MaSanaa</div>
+        </div>
+
+        <!-- Hero Section -->
+        <header>
+            <h1 class="hero-title">
+                <span class="layer-1">Nairobi</span>
+                <span class="layer-2">Wristwear</span>
+            </h1>
+            <p class="philosophy-text" style="font-size: 1.5rem; font-weight: 700;">
+                Hand-assembled precision meeting raw pigment soul. Born on Kimathi Street, crafted for the global wrist.
+            </p>
+        </header>
+
+        <!-- Customizer Section -->
+        <section class="add-touch-section" data-reveal>
+            <div>
+                <h2 style="font-size: 3.5rem; font-weight: 900; text-transform: uppercase; line-height: 1;">Add your<br><span style="color: var(--pigment-red)">Touch</span></h2>
+                <p class="philosophy-text" style="margin-top: 1.5rem;">
+                    Every assembly starts with a choice. Our stencil-based customizer allows you to layer pigments, select bead patterns, and forge a piece that exists only for you.
+                </p>
+                <button class="design-btn">
+                    Design Custom Piece
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7-7-7M5 12h14"/></svg>
+                </button>
+            </div>
+            <div class="customizer-card">
+                <div class="preview-circle">
+                    <div style="width: 40px; height: 40px; background: var(--pigment-red); border-radius: 50%;"></div>
+                </div>
+                <div style="position: absolute; bottom: 20px; font-family: 'Space Mono'; font-weight: 900; font-size: 0.8rem; letter-spacing: 2px;">V.02 ENGINE PREVIEW</div>
+            </div>
+        </section>
+
+        <!-- Product Grid Section -->
+        <section id="products">
+            <h2 class="explore-heading" data-reveal>Explore our products</h2>
+            <p class="philosophy-text" data-reveal>Our craft philosophy is rooted in the "Kinetic Stencil" — a method where traditional Maasai beadwork meets industrial assembly lines. We don't just make straps; we build wrist-architecture.</p>
+
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-reveal>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&q=80&w=400')"></div>
+                    <div class="product-info">
+                        <div class="product-name">Shanga</div>
+                        <div class="product-price">from $2.50</div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card" data-reveal>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=400')"></div>
+                    <div class="product-info">
+                        <div class="product-name">Shield</div>
+                        <div class="product-price">$80</div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card" data-reveal>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&q=80&w=400')"></div>
+                    <div class="product-info">
+                        <div class="product-name">Shield-mini</div>
+                        <div class="product-price">$60</div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card" data-reveal>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&q=80&w=400')"></div>
+                    <div class="product-info">
+                        <div class="product-name">Watchstraps beaded</div>
+                        <div class="product-price">$100</div>
+                    </div>
+                </div>
+                <!-- Product 5 -->
+                <div class="product-card" data-reveal>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=400')"></div>
+                    <div class="product-info">
+                        <div class="product-name">Watchstraps plain</div>
+                        <div class="product-price">$70</div>
+                    </div>
+                </div>
+                <!-- Product 6 -->
+                <div class="product-card" data-reveal>
+                    <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1585123334904-845d60e97b29?auto=format&fit=crop&q=80&w=400')"></div>
+                    <div class="product-info">
+                        <div class="product-name">BoxBox</div>
+                        <div class="product-price">$320</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WhatsApp Button -->
+        <div class="whatsapp-cta" data-reveal>
+            <button class="order-btn" onclick="window.location.href='https://wa.me/254113427701'">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-2.32 0-4.591 1.399-4.591 4.01 0 1.076.35 1.564.57 1.94.186.323.258.443.04.861-.145.277-.673 1.097-.843 1.317-.214.28-.46.323-.748.19-.28-.131-1.197-.492-2.279-1.464-.84-.756-1.407-1.688-1.57-1.97-.174-.282-.019-.434.12-.573.125-.124.28-.323.42-.483.14-.163.19-.277.282-.463.093-.183.047-.344-.024-.482-.07-.138-.62-1.496-.85-2.05-.224-.543-.448-.47-.62-.47h-.527c-.183 0-.48.068-.73.34-.25.275-.953.93-.953 2.27 0 1.34.975 2.636 1.11 2.822.136.186 1.92 2.924 4.646 4.103.648.28 1.153.447 1.547.571.65.207 1.242.177 1.71.107.52-.077 1.6-.654 1.825-1.287.225-.632.225-1.173.157-1.286-.067-.113-.25-.183-.526-.323z"/></svg>
+                Order a Piece
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="stencil-container">
+            <div class="footer-grid">
+                <div class="footer-item">
+                    <h4>Direct Contact</h4>
+                    <a href="tel:+254113427701">+254 113 427701</a>
+                    <a href="mailto:info@masanaa.com">info@masanaa.com</a>
+                </div>
+                <div class="footer-item">
+                    <h4>Collection Point</h4>
+                    <p>Nairobi HQ</p>
+                    <p>Kimathi Street, City Centre</p>
+                    <p>Courier & Post Icons Supported</p>
+                </div>
+                <div class="footer-item">
+                    <h4>Secure Payment</h4>
+                    <p>We accept local and global</p>
+                    <div class="payment-icons">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/M-PESA_LOGO-01.svg" width="50" alt="M-Pesa">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" width="40" alt="Visa">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" width="30" alt="Mastercard">
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                MaSanaa | © 2026 | All Rights Reserved
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Intersection Observer for entry reveals
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+        // Kinetic text effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const layers = document.querySelectorAll('.hero-title span');
+            const moveX = (e.clientX - window.innerWidth / 2) / 50;
+            const moveY = (e.clientY - window.innerHeight / 2) / 50;
+
+            layers[0].style.transform = `translateX(${-10 + moveX}px) translateY(${moveY}px)`;
+            layers[1].style.transform = `translateX(${moveX * -0.5}px) translateY(${-moveY}px)`;
+        });
+    </script>
+</body>
+</html>

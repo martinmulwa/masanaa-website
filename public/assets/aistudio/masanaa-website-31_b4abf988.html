@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdant Weave | Integrated Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #fcfbf7;
+            --fiber-sage: #e8ede4;
+            --fiber-tan: #f2ede4;
+            --ink-primary: #1a2a24;
+            --ink-secondary: #4a5c54;
+            --accent: #2d5a4c;
+            --weave-shadow: rgba(26, 42, 36, 0.08);
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Cellulose Texture Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3ExternalIcon %3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        header {
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(252, 251, 247, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--fiber-sage);
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            letter-spacing: -1px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink-primary);
+            margin-left: 2.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero: The Overlapping Weave */
+        .hero {
+            position: relative;
+            padding: 8rem 5% 4rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.9;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-tagline {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--ink-secondary);
+            margin-bottom: 3rem;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: var(--ink-primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--ink-primary);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--ink-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--weave-shadow);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 600px;
+            background: var(--fiber-sage);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-visual::after {
+            content: "";
+            position: absolute;
+            width: 120%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 40px,
+                rgba(255,255,255,0.2) 40px,
+                rgba(255,255,255,0.2) 80px
+            );
+        }
+
+        /* Services: Woven Cards */
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .services {
+            padding: 6rem 5%;
+            background: var(--fiber-tan);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-paper);
+            padding: 3rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 350px;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: scale(1.02);
+            box-shadow: 30px 30px 60px var(--weave-shadow);
+            z-index: 10;
+        }
+
+        .service-card svg {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 2rem;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .service-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--ink-secondary);
+        }
+
+        /* Provider Spotlight: Interlaced Layout */
+        .providers {
+            padding: 8rem 5%;
+        }
+
+        .provider-track {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .provider-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .provider-img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: var(--fiber-sage);
+            filter: grayscale(1);
+            transition: var(--transition);
+            object-fit: cover;
+        }
+
+        .provider-card:hover .provider-img {
+            filter: grayscale(0);
+            transform: scale(1.05);
+        }
+
+        .provider-info {
+            padding: 1.5rem 0;
+        }
+
+        .provider-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .provider-info span {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+        }
+
+        /* Features: Pliable Strips */
+        .features {
+            padding: 6rem 5%;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .feature-strip {
+            flex: 0 0 300px;
+            padding: 2.5rem;
+            background: var(--ink-primary);
+            color: var(--bg-paper);
+            clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+            transition: var(--transition);
+        }
+
+        .feature-strip:nth-child(even) {
+            background: var(--accent);
+            clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+            margin-top: 2rem;
+        }
+
+        .feature-strip h5 {
+            font-family: 'Space Mono', monospace;
+            margin-bottom: 1rem;
+        }
+
+        /* Information Bar */
+        .info-bar {
+            background: var(--fiber-sage);
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .info-item h6 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .emergency-note {
+            color: #b33a3a;
+            font-weight: 700;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        /* Insurance Ribbon */
+        .insurance {
+            padding: 3rem 0;
+            border-top: 1px solid var(--fiber-sage);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .insurance-track {
+            display: inline-block;
+            animation: slide 30s linear infinite;
+        }
+
+        .insurance-track span {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5rem;
+            margin: 0 3rem;
+            opacity: 0.3;
+        }
+
+        @keyframes slide {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Contact Strip */
+        .contact-strip {
+            padding: 4rem 5%;
+            background: var(--bg-paper);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--fiber-sage);
+        }
+
+        .contact-details {
+            display: flex;
+            gap: 4rem;
+        }
+
+        .detail-block span {
+            display: block;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--ink-secondary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5% 2rem;
+            background: var(--ink-primary);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.8rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .hipaa-notice {
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-visual { height: 300px; order: -1; }
+            .provider-track { grid-template-columns: repeat(2, 1fr); }
+            .contact-strip { flex-direction: column; gap: 2rem; text-align: center; }
+            .contact-details { flex-direction: column; gap: 1.5rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Verdant Weave</div>
+        <nav>
+            <a href="#">Practitioners</a>
+            <a href="#">Services</a>
+            <a href="#">Facility</a>
+            <a href="#">Patient Portal</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Woven Health.<br>Pliable Care.</h1>
+                <p class="hero-tagline">Integrated medicine designed to adapt to the organic complexities of your life. From urgent needs to long-term wellness.</p>
+                <a href="#" class="btn">Book an Appointment</a>
+            </div>
+            <div class="hero-visual">
+                <!-- Abstract weave shape generated via clip-path -->
+            </div>
+        </section>
+
+        <section class="services">
+            <span class="section-label">Our Core Weave</span>
+            <div class="services-grid">
+                <div class="service-card">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    <h3>Primary Care</h3>
+                    <p>Continuous, comprehensive healthcare for the individual and family across all ages and genders.</p>
+                </div>
+                <div class="service-card">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <h3>Pediatrics</h3>
+                    <p>Specialized medical care for infants, children, and adolescents in a gentle, nurturing environment.</p>
+                </div>
+                <div class="service-card">
+                    <svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v12M6 12h12"/></svg>
+                    <h3>Women's Health</h3>
+                    <p>Comprehensive gynecological, obstetric, and preventative care tailored to every stage of life.</p>
+                </div>
+                <div class="service-card">
+                    <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <h3>Urgent Care</h3>
+                    <p>Rapid response for non-life-threatening illnesses and injuries. Walk-ins always welcome.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="providers">
+            <span class="section-label">Medical Practitioners</span>
+            <div class="provider-track">
+                <div class="provider-card">
+                    <div class="provider-img" style="background: #d1d9cf;"></div>
+                    <div class="provider-info">
+                        <h4>Dr. Aris Thorne</h4>
+                        <span>MD • Internal Medicine</span>
+                    </div>
+                </div>
+                <div class="provider-card">
+                    <div class="provider-img" style="background: #cfd5d9;"></div>
+                    <div class="provider-info">
+                        <h4>Dr. Elara Vance</h4>
+                        <span>MD • Pediatrics</span>
+                    </div>
+                </div>
+                <div class="provider-card">
+                    <div class="provider-img" style="background: #d9cfcf;"></div>
+                    <div class="provider-info">
+                        <h4>Dr. Julian Haze</h4>
+                        <span>DO • Family Practice</span>
+                    </div>
+                </div>
+                <div class="provider-card">
+                    <div class="provider-img" style="background: #d9d6cf;"></div>
+                    <div class="provider-info">
+                        <h4>Sarah Jenkins</h4>
+                        <span>NP • Women's Health</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-strip">
+                <h5>01. On-Site Lab</h5>
+                <p>Swift results via our fully integrated diagnostic facility.</p>
+            </div>
+            <div class="feature-strip">
+                <h5>02. Pharmacy</h5>
+                <p>Direct prescriptions available for pickup before you leave.</p>
+            </div>
+            <div class="feature-strip">
+                <h5>03. Imaging</h5>
+                <p>High-resolution X-ray and ultrasound capabilities on-premises.</p>
+            </div>
+            <div class="feature-strip">
+                <h5>04. Telehealth</h5>
+                <p>Seamless digital consultation for your convenience.</p>
+            </div>
+        </section>
+
+        <section class="info-bar">
+            <div class="info-item">
+                <h6>Office Hours</h6>
+                <p>Mon — Fri: 08:00 — 19:00</p>
+                <p>Sat — Sun: 09:00 — 14:00</p>
+            </div>
+            <div class="info-item">
+                <h6>Emergency</h6>
+                <p>For life-threatening emergencies, please dial 911 immediately.</p>
+                <span class="emergency-note">Direct Urgent Line: (555) 012-9900</span>
+            </div>
+            <div class="info-item">
+                <h6>Testimonial</h6>
+                <p style="font-style: italic;">"A clinic that actually feels human. The atmosphere is as calming as the care is professional."</p>
+                <span style="font-size: 0.7rem; color: var(--accent);">— Elena R.</span>
+            </div>
+        </section>
+
+        <section class="insurance">
+            <div class="insurance-track">
+                <span>BLUE SHIELD • AETNA • UNITEDHEALTH • CIGNA • MEDICARE • HUMANA • BLUE SHIELD • AETNA • UNITEDHEALTH • CIGNA • MEDICARE • HUMANA</span>
+            </div>
+        </section>
+
+        <section class="contact-strip">
+            <div class="contact-details">
+                <div class="detail-block">
+                    <span>LOCATION</span>
+                    882 Cellulose Way, Portland, OR
+                </div>
+                <div class="detail-block">
+                    <span>CONTACT</span>
+                    (555) 010-2345 • hello@verdantweave.com
+                </div>
+            </div>
+            <a href="#" class="btn">Request Appointment</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="logo" style="margin-bottom: 1.5rem;">Verdant Weave</div>
+                <p>Redefining clinical space through organic architecture and empathetic medical practice.</p>
+            </div>
+            <div>
+                <h6 style="color: white; margin-bottom: 1rem; font-family: 'Space Mono';">Quick Links</h6>
+                <p>Patient Portal</p>
+                <p>Privacy Policy</p>
+                <p>Careers</p>
+            </div>
+            <div class="hipaa-notice">
+                <strong>HIPAA NOTICE:</strong> This clinic adheres to the Health Insurance Portability and Accountability Act. Your medical information is encrypted, protected, and never shared without explicit consent.
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 2rem; font-family: 'Space Mono';">
+            &copy; 2024 VERDANT WEAVE HEALTHCARE. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script>
+        // Subtle parallax effect for the hero visual
+        window.addEventListener('scroll', () => {
+            const visual = document.querySelector('.hero-visual');
+            const scrolled = window.pageYOffset;
+            visual.style.transform = `translateY(${scrolled * 0.1}px)`;
+        });
+
+        // Reveal animations on scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .provider-card').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(30px)";
+            el.style.transition = "all 0.8s ease-out";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

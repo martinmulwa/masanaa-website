@@ -1,0 +1,6 @@
+{
+  "name": "MaSanaa — Nairobi Beads & Leather Wristwear",
+  "description": "Handcrafted Kenyan Shanga bracelets, beaded leather cuffs, and quick-release watchstraps made to order in Nairobi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

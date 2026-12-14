@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Global Theme Tokens & Typography
+ * Author: MULWA
+ */
+
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 

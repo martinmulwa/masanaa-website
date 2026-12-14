@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Order Process Timeline & FAQ Accordion
+ * Author: MULWA
+ */
+
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/masanaaData';

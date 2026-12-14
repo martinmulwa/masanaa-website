@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Custom Studio — Live Flag & Pattern Canvas Thumbnails
+ * Author: MULWA
+ */
+
 import { useEffect, useRef } from 'react';
 import {
   COUNTRY_FLAGS,

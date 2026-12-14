@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Ordering Process, Materials & FAQ Page
+ * Author: MULWA
+ */
+
 import { buildWhatsAppUrl } from '../data/masanaaData';
 import { CraftAndFaq } from '../components/CraftAndFaq';
 import { WhatsAppIcon } from '../components/SocialAndPaymentIcons';

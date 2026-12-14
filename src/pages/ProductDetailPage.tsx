@@ -1,9 +1,13 @@
+/**
+ * MaSanaa Wristwear — Single Product Detail & Gallery View
+ * Author: MULWA
+ */
+
 import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   ShoppingBag,
 } from 'lucide-react';
 import { PRODUCTS, Product, buildWhatsAppUrl } from '../data/masanaaData';
@@ -354,15 +358,6 @@ export function ProductDetailPage({
                 >
                   <WhatsAppIcon className="h-4 w-4 text-[#25D366] shrink-0" aria-hidden="true" />
                   <span>Ask on WhatsApp</span>
-                </a>
-                <a
-                  href={product.externalUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[var(--border-hairline)] px-4 py-2 text-xs sm:text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors whitespace-nowrap"
-                >
-                  <span>Archive page</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>

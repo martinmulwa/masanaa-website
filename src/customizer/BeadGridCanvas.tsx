@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Custom Studio — Interactive 2D Loom Bead Canvas
+ * Author: MULWA
+ */
+
 import { forwardRef, useEffect, useRef } from 'react';
 import {
   STUDIO_BEAD_COLORS,

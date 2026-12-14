@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Hero Film Showcase & Studio Facts
+ * Author: MULWA
+ */
+
 import { ArrowRight } from 'lucide-react';
 import { HERO_IMAGE, HERO_VIDEO } from '../data/masanaaData';
 

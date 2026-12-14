@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Shop Collection Page
+ * Author: MULWA
+ */
+
 import { Product } from '../data/masanaaData';
 import { ProductCatalog } from '../components/ProductCatalog';
 

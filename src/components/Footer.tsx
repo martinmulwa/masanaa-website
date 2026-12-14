@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Global Footer, Social Channels & Developer Credit
+ * Author: MULWA
+ */
+
 import { Mail, MapPin } from 'lucide-react';
 import { AppPage } from '../pages/HomePage';
 import {
@@ -130,7 +135,10 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-[#807E77] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 MaSanaa. Handcrafted in Nairobi, Kenya.</p>
-          <p>Local collection &amp; international courier available.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p>Local collection &amp; international courier available.</p>
+            <p className="text-[11px] text-[#6D6B64]">Developed by MULWA</p>
+          </div>
         </div>
       </div>
     </footer>

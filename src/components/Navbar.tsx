@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Top Navigation Bar & Theme Controls
+ * Author: MULWA
+ */
+
 import { useState } from 'react';
 import { Menu, Moon, ShoppingBag, Sun, X } from 'lucide-react';
 import { AppPage } from '../pages/HomePage';

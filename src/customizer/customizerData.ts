@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Custom Studio — Beadwork Grid, Country Flags, Patterns & Sizing Logic
+ * Author: MULWA
+ */
+
 export type StudioProductId = 'shanga' | 'leather' | 'watch';
 export type StudioToolId = 'brush' | 'fill' | 'pick' | 'move';
 export type StudioTabId = 'paint' | 'presets' | 'text' | 'fit';
@@ -204,7 +209,7 @@ export const STUDIO_PATTERNS: StudioPatternPreset[] = [
   },
 ];
 
-// 5-row by 3-column bitmap glyphs matching masanaa-customizer-v3
+// 5-row by 3-column bitmap font glyphs
 const RAW_LETTERS =
   'A25755B65656C34443D65556E74647F74644G34553H55755I72227J11152K55655L44447M57755N65555O25552P65644Q25563R65655S34216T72222U55557V55552W55775X55255Y55222Z71247';
 const RAW_DIGITS = ['75557', '26227', '61247', '61216', '55711', '74616', '34757', '71222', '75757', '75716'];
@@ -355,4 +360,28 @@ export function exportComposite2DPng({
 
   ctx.drawImage(gridCanvas, 20, 72);
   downloadDataUrl(out.toDataURL('image/png'), 'masanaa-design-2d.png');
+}
+
+const LEGACY_BAG_BEAD_COLORS: Array<{ name: string; hex: string }> = [
+  { name: 'Red', hex: '#C4262E' },
+  { name: 'Blue', hex: '#1F4FD6' },
+  { name: 'White', hex: '#F6F5F0' },
+  { name: 'Green', hex: '#1D8A54' },
+  { name: 'Orange', hex: '#F08A24' },
+  { name: 'Black', hex: '#1A1615' },
+  { name: 'Turquoise', hex: '#1FA3B1' },
+  { name: 'Sun Gold', hex: '#E5A922' },
+  { name: 'Terracotta', hex: '#DF5A3A' },
+  { name: 'Sky Cobalt', hex: '#5D87FF' },
+];
+
+export function resolveBagBeadInfo(
+  productId: string,
+  colorIdx: number
+): { name: string; hex: string } {
+  if (productId.startsWith('custom-studio-')) {
+    const found = STUDIO_BEAD_COLORS[colorIdx];
+    return found ? { name: found.name, hex: found.hex } : { name: 'Black', hex: '#141414' };
+  }
+  return LEGACY_BAG_BEAD_COLORS[colorIdx] || { name: 'Red', hex: '#C4262E' };
 }

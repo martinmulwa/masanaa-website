@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Filterable Product Grid & Price Formatter
+ * Author: MULWA
+ */
+
 import { useMemo, useState } from 'react';
 import { Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { PRODUCTS, Product, ProductCategory, buildWhatsAppUrl } from '../data/masanaaData';

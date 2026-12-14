@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Custom Studio — Interactive 3D & 2D Beadwork Customizer Page
+ * Author: MULWA
+ */
+
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -179,9 +184,14 @@ export function CustomizerPage({
     });
   }, [grid]);
 
-  // Keyboard shortcuts: Ctrl+Z, Ctrl+Shift+Z, B (Brush), F (Fill), I (Pick)
+  // Keyboard shortcuts: Escape closes modal, Ctrl+Z, Ctrl+Shift+Z, B (Brush), F (Fill), I (Pick)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && orderModalOpen) {
+        setOrderModalOpen(false);
+        return;
+      }
+
       const target = e.target as HTMLElement | null;
       const isTyping =
         target &&
@@ -208,7 +218,7 @@ export function CustomizerPage({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleUndo, handleRedo]);
+  }, [handleUndo, handleRedo, orderModalOpen]);
 
   const handleProductSwitch = (nextProduct: StudioProductId) => {
     if (nextProduct === productId) return;
@@ -369,7 +379,7 @@ export function CustomizerPage({
     });
   };
 
-  // Computed Step 3 WhatsApp order payload matching masanaa-customizer-v3
+  // Computed Step 3 WhatsApp order payload
   const orderSummaryTitle = `Custom ${chosenKind ? `${chosenKind} ` : ''}${currentSpec.name}${
     productId === 'leather' ? ` (${styleName})` : ''
   }`;

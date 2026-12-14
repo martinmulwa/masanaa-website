@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Product Media Frame & Fallback Vector Preview
+ * Author: MULWA
+ */
+
 import { useState } from 'react';
 import { BEAD_COLORS, Product } from '../data/masanaaData';
 

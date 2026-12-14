@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Persistent Shopping Bag Drawer & WhatsApp Summary
+ * Author: MULWA
+ */
+
 import { useEffect, useState } from 'react';
 import {
   Check,
@@ -11,8 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { buildWhatsAppUrl } from '../data/masanaaData';
-import { BEAD_PALETTE } from '../customizer/beadPatterns';
-import { STUDIO_BEAD_COLORS } from '../customizer/customizerData';
+import { resolveBagBeadInfo } from '../customizer/customizerData';
 import { CartItem } from '../types/cart';
 import { formatPrice } from './ProductCatalog';
 import { WhatsAppIcon } from './SocialAndPaymentIcons';
@@ -66,12 +70,9 @@ export function BagDrawer({
     if (item.customBrief) details.push(`brief: "${item.customBrief}"`);
     if (item.giftNote) details.push(`note: "${item.giftNote}"`);
     if (item.customBeads) {
-      const isStudioItem = item.productId.startsWith('custom-studio-');
       const counts = new Map<string, number>();
       item.customBeads.forEach((c) => {
-        const name = isStudioItem
-          ? STUDIO_BEAD_COLORS[c]?.name || 'Black'
-          : BEAD_PALETTE[c]?.name || 'Red';
+        const { name } = resolveBagBeadInfo(item.productId, c);
         counts.set(name, (counts.get(name) || 0) + 1);
       });
       const summary = Array.from(counts.entries())
@@ -238,14 +239,12 @@ export function BagDrawer({
                         {item.customBeads && (
                           <div className="mt-1.5 flex flex-wrap items-center gap-1" aria-label="Custom bead pattern preview">
                             {item.customBeads.slice(0, 14).map((colorIdx, idx) => {
-                              const hex = item.productId.startsWith('custom-studio-')
-                                ? STUDIO_BEAD_COLORS[colorIdx]?.hex
-                                : BEAD_PALETTE[colorIdx]?.hex;
+                              const { hex } = resolveBagBeadInfo(item.productId, colorIdx);
                               return (
                                 <span
                                   key={idx}
                                   className="h-2.5 w-2.5 rounded-full border border-black/20"
-                                  style={{ backgroundColor: hex || '#141414' }}
+                                  style={{ backgroundColor: hex }}
                                 />
                               );
                             })}

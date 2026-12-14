@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Shopping Bag Type Definitions
+ * Author: MULWA
+ */
+
 import { Product } from '../data/masanaaData';
 
 export interface CartItem {

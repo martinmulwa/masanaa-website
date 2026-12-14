@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Home Lookbook & Heritage Showcase
+ * Author: MULWA
+ */
+
 import { ArrowRight } from 'lucide-react';
 import {
   BEAD_COLORS,

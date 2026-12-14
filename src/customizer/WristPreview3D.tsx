@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Custom Studio — Real-Time Three.js 3D Hand & Wrist Preview
+ * Author: MULWA
+ */
+
 import {
   forwardRef,
   useEffect,

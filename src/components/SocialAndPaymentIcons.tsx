@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Brand Social Icons & Payment Method Badges
+ * Author: MULWA
+ */
+
 import { SVGProps } from 'react';
 
 export function InstagramIcon(props: SVGProps<SVGSVGElement>) {

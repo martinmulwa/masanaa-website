@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Application Shell, Routing & Bag State
+ * Author: MULWA
+ */
+
 import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, ShoppingBag } from 'lucide-react';
 import { BagDrawer } from './components/BagDrawer';

@@ -1,3 +1,8 @@
+/**
+ * MaSanaa Wristwear — Product Catalog, Bead Palette & Studio Content
+ * Author: MULWA
+ */
+
 export type ProductCategory = 'Bracelets' | 'Watchstraps' | 'Statement';
 
 export interface Product {
@@ -27,7 +32,6 @@ export interface Product {
   leatherOptions?: string[];
   tag?: string;
   customizable: boolean;
-  externalUrl: string;
 }
 
 export interface BeadColor {
@@ -150,7 +154,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['XS (15 cm)', 'S (16.5 cm)', 'M (18 cm)', 'L (19.5 cm)', 'XL (21 cm)'],
     tag: 'Signature Piece',
     customizable: true,
-    externalUrl: 'https://masanaa.com/products/shanga/',
   },
   {
     id: 'loop',
@@ -180,7 +183,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['S (16.5 cm)', 'M (18 cm)', 'L (19.5 cm)', 'XL (21 cm)'],
     leatherOptions: ['Chestnut', 'Espresso', 'Obsidian'],
     customizable: true,
-    externalUrl: 'https://masanaa.com/products/loop/',
   },
   {
     id: 'loop-mini',
@@ -210,7 +212,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['XS (15 cm)', 'S (16.5 cm)', 'M (18 cm)', 'L (19.5 cm)'],
     leatherOptions: ['Natural Tan', 'Chestnut', 'Obsidian'],
     customizable: true,
-    externalUrl: 'https://masanaa.com/products/loop-mini/',
   },
   {
     id: 'shield',
@@ -241,7 +242,6 @@ export const PRODUCTS: Product[] = [
     leatherOptions: ['Espresso', 'Chestnut', 'Obsidian'],
     tag: 'Artisan Favorite',
     customizable: true,
-    externalUrl: 'https://masanaa.com/products/shield/',
   },
   {
     id: 'shield-mini',
@@ -271,7 +271,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['XS (15 cm)', 'S (16.5 cm)', 'M (18 cm)', 'L (19.5 cm)'],
     leatherOptions: ['Chestnut', 'Espresso', 'Natural Tan'],
     customizable: true,
-    externalUrl: 'https://masanaa.com/products/shield-mini/',
   },
   {
     id: 'watchstraps-beaded',
@@ -300,7 +299,6 @@ export const PRODUCTS: Product[] = [
     leatherOptions: ['Natural Tan', 'Chestnut', 'Obsidian'],
     tag: 'Quick-Release',
     customizable: true,
-    externalUrl: 'https://masanaa.com/products/watchstraps-beaded/',
   },
   {
     id: 'watchstraps-plain',
@@ -326,7 +324,6 @@ export const PRODUCTS: Product[] = [
     sizes: ['18 mm lug', '20 mm lug', '22 mm lug'],
     leatherOptions: ['Natural Tan', 'Chestnut', 'Espresso', 'Obsidian'],
     customizable: false,
-    externalUrl: 'https://masanaa.com/products/watchstraps-plain/',
   },
   {
     id: 'boxbox',
@@ -355,8 +352,7 @@ export const PRODUCTS: Product[] = [
     materials: ['High-density glass bead grid', 'Reinforced leather trim', 'Custom fitted core'],
     sizes: ['S (16.5 cm)', 'M (18 cm)', 'L (19.5 cm)'],
     tag: 'Collector Edition',
-    customizable: true,
-    externalUrl: 'https://masanaa.com/products/boxbox/',
+    customizable: false,
   },
 ];
 
